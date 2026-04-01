@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium To-Do with Advanced Alarms</title>
+    <meta name="description" content="A beautiful and dynamic to-do list application with alarm and date functionality.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-bubbles">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header>
+            <h1>My Tasks</h1>
+            <p id="date-display">Today</p>
+        </header>
+
+        <form id="todo-form">
+            <div class="input-group">
+                <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off" required>
+                <button type="submit" id="add-btn" aria-label="Add Task">
+                    <i class='bx bx-plus'></i>
+                </button>
+            </div>
+            
+            <!-- Grouped Advanced Controls with proper spacing -->
+            <div class="advanced-controls">
+                
+                <div class="datetime-row">
+                    <!-- Date Picker -->
+                    <div class="custom-select-container">
+                        <i class='bx bx-calendar'></i>
+                        <input type="date" id="alarm-date" title="Set Date" required>
+                    </div>
+
+                    <!-- Time Picker -->
+                    <div class="custom-select-container time-picker">
+                        <i class='bx bx-time-five'></i>
+                        <select id="alarm-hour" title="Hour"></select><span>:</span>
+                        <select id="alarm-minute" title="Minute"></select><span>:</span>
+                        <select id="alarm-second" title="Second"></select>
+                        <select id="alarm-ampm" title="AM/PM">
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Sound Picker -->
+                <div class="custom-select-container sound-picker">
+                    <i class='bx bx-music' ></i>
+                    <select id="alarm-sound">
+                        <option value="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg">Classic Alarm</option>
+                        <option value="https://actions.google.com/sounds/v1/alarms/beep_short.ogg">Short Beep</option>
+                        <option value="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg">Digital Watch</option>
+                        <option value="https://actions.google.com/sounds/v1/alarms/dosimeter_alarm.ogg">Dosimeter</option>
+                        <option value="https://actions.google.com/sounds/v1/alarms/mechanical_clock_ring.ogg">Mechanical Ring</option>
+                        <option value="https://actions.google.com/sounds/v1/alarms/bugle_tune.ogg">Bugle Tune</option>
+                        <option value="https://actions.google.com/sounds/v1/alarms/phone_ring.ogg">Phone Ring</option>
+                        <option value="https://actions.google.com/sounds/v1/alarms/space_age_alarm_loop.ogg">Space Age</option>
+                        <option value="https://actions.google.com/sounds/v1/water/water_drop.ogg">Water Drop</option>
+                        <option value="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg">Cartoon Boing</option>
+                    </select>
+                    <button type="button" id="test-sound-btn" title="Test Sound"><i class='bx bx-play'></i></button>
+                </div>
+                
+            </div>
+        </form>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <ul id="todo-list" class="todo-list">
+            <!-- Tasks will be injected here dynamically -->
+        </ul>
+        
+        <div class="stats">
+            <span id="tasks-left">0 tasks left</span>
+            <button id="clear-completed">Clear Completed</button>
+        </div>
+    </main>
+
+    <script src="script.js?v=123"></script>
+</body>
+</html>
